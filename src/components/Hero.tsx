@@ -221,7 +221,11 @@ function SystemMap() {
       </div>
       <div className="system-map__orb system-map__orb--outer" aria-hidden="true" />
       <div className="system-map__orb system-map__orb--inner" aria-hidden="true" />
-      <div className="system-map__grid" aria-hidden="true" />
+      <svg className="system-map__skyline" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 55h40v33h16V70h20v34h13V48h7V37h13v11h7v55h26V83h24v37h26V98h18v34h178v-19h25V68h19v30h23V64h15V32h21v57h16V72h21v27h24V54h30v24h18v72H0Z" />
+        <path d="M0 98h22V46h15v-8h9v8h7v68h24V92h23v32h19v-17h15v25h28v-14h16v14l60 14h130l51-10v-13h37V97h15v19h24V82h7V71h16v11h6v45h14v-22h21V89h19V32h8V19h4v13h10v118H0Z" />
+      </svg>
+      <div className="system-map__water" aria-hidden="true" />
       <svg className="system-map__lines" viewBox="0 0 600 500" fill="none" aria-hidden="true">
         <path d="M298 250H112M302 250H488M300 246V80M300 254V420" />
         <path d="M112 250L62 200M488 250L538 200M300 80L250 30M300 420L350 470" />
@@ -252,7 +256,7 @@ function SystemMap() {
       </div>
 
       <div className="system-map__legend">
-        <span><i className="legend-dot legend-dot--blue" /> architecture</span>
+        <span><i className="legend-dot legend-dot--turquoise" /> architecture</span>
         <span><i className="legend-dot legend-dot--white" /> reliability</span>
       </div>
     </div>

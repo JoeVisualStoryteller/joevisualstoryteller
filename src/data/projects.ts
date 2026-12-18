@@ -3,6 +3,9 @@ import verifier from '../assets/projects/teststory-verifier-output.png'
 import requirements from '../assets/projects/teststory-fixture-document.png'
 import workflow from '../assets/projects/orchestrator-workflow-document.png'
 import dashboard from '../assets/projects/orchestrator-synthetic-dashboard.png'
+import godotEditor from '../assets/projects/godot-mcp-editor.png'
+import godotSceneTest from '../assets/projects/godot-mcp-scene-test.png'
+import godotTools from '../assets/projects/godot-mcp-tools.png'
 
 interface Capture {
   src: string
@@ -75,6 +78,36 @@ export const projects: Project[] = [
         label: 'Synthetic dashboard sample',
         alt: 'Performance and Compliance dashboard showing one sample run with zero checks passed, zero failed and ten blocked.',
         caption: 'The dashboard shows synthetic records. All 10 checks are BLOCKED because the sample lacks supporting evidence. No live run is shown.',
+      },
+    ],
+  },
+  {
+    id: 'godot-mcp',
+    title: 'Godot MCP for Codex',
+    captures: [
+      {
+        src: godotEditor,
+        width: 2940,
+        height: 1666,
+        label: 'Harbor scene in the Godot editor',
+        alt: 'Godot’s 3D viewport shows a striped lighthouse and pine trees on a small island. The scene tree lists the island and lighthouse nodes.',
+        caption: 'Coding-Solo’s MCP server created the scene and its three parent nodes. The server then opened the completed demo in Godot 4.7.2 and continued running in the background.',
+      },
+      {
+        src: godotSceneTest,
+        width: 2200,
+        height: 1630,
+        label: 'Creating and running a test scene',
+        alt: 'The test script checks for a Node2D root and reads the engine log. The stop response reports an empty error list.',
+        caption: 'These excerpts show a separate local smoke test. It created a temporary 2D scene, launched it, checked the debug output and stopped the project.',
+      },
+      {
+        src: godotTools,
+        width: 1560,
+        height: 1320,
+        label: 'Available MCP tools',
+        alt: 'The output lists 14 tools, including launch_editor, create_scene, add_node and get_debug_output, followed by the Godot version.',
+        caption: 'The smoke test queried the MCP server for its available tools and the installed engine version. The list includes tools for editing scenes, managing assets and running projects.',
       },
     ],
   },

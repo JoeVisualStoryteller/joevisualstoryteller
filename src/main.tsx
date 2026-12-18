@@ -8,7 +8,7 @@ const rootEl = document.getElementById('root')!
 import('react-dom/client').then(({ createRoot }) => {
   createRoot(rootEl).render(
     <StrictMode>
-      <App />
+      <App isGallery={rootEl.dataset.page === 'projects'} />
     </StrictMode>,
   )
 })

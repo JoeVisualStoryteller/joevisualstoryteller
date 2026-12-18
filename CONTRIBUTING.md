@@ -4,7 +4,9 @@ This portfolio uses React, TypeScript, Vite, and plain CSS. Keep changes focused
 
 ## Project structure
 
-- `src/App.tsx` composes the page; `src/components/` contains its sections and interactive UI.
+- Vite builds `index.html` and `projects/index.html`. Check both under `/joevisualstoryteller/`, including a reload of `projects/#test-story` and the link back to `#work`.
+- Add only privacy-reviewed captures with verified provenance to `src/data/projects.ts`. Import the image and supply its dimensions, descriptive alt text, and a factual caption. Keep private source details out of public assets.
+- `src/App.tsx` composes both pages; `src/components/` contains its sections and interactive UI.
 - `src/data/content.ts` holds shared content, metrics, case studies, capabilities, career history, and navigation. Some copy and links live in components.
 - `src/design-system/tokens.css` defines runtime design tokens; `src/index.css` contains styles, responsive rules, and motion preferences. See `DESIGN_SYSTEM.md` for design principles.
 - `src/assets/` contains assets imported by the app. `public/` contains files served as static assets. `assets/` contains repository assets such as the README cover.

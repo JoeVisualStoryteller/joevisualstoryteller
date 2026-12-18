@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { navSections } from '../data/content'
+import { navSections, projectsLink } from '../data/content'
 
-export default function Nav() {
+export default function Nav({ isGallery }: { isGallery: boolean }) {
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -31,19 +31,23 @@ export default function Nav() {
     }
   }, [menuOpen])
 
-  const links = navSections.slice(1)
+  const portfolio = isGallery ? import.meta.env.BASE_URL : ''
+  const links = navSections.slice(1).flatMap(({ id, label }) => {
+    const section = { href: `${portfolio}#${id}`, label }
+    return id === 'work' ? [section, projectsLink] : [section]
+  })
 
   return (
     <header className={`site-nav ${scrolled ? 'site-nav--scrolled' : ''}`}>
       <div className="site-nav__inner">
-        <a href="#home" className="brand" aria-label="Joseph H. Dunn II, home">
+        <a href={`${portfolio}#home`} className="brand" aria-label="Joseph H. Dunn II, home">
           <span className="brand__mark">JHD</span>
           <span className="brand__descriptor">Staff Engineer / Operations</span>
         </a>
 
         <nav className="site-nav__links" aria-label="Primary navigation">
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`}>{label}</a>
+          {links.map(({ href, label }) => (
+            <a key={href} href={href} aria-current={isGallery && href === projectsLink.href ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
 
@@ -64,8 +68,8 @@ export default function Nav() {
       </div>
 
         <nav id="mobile-navigation" hidden={!menuOpen} className="mobile-menu" aria-label="Mobile navigation">
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+          {links.map(({ href, label }) => (
+            <a key={href} href={href} aria-current={isGallery && href === projectsLink.href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
               <span>{label}</span>
               <span aria-hidden="true">↗</span>
             </a>

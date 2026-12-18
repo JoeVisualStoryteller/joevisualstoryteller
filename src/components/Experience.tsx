@@ -1,13 +1,15 @@
-import { caseStudies, careerData } from '../data/content'
+import { caseStudies, careerData, projectsUrl } from '../data/content'
 
 export default function Experience() {
   return (
-    <section id="work" className="section section--ink">
+    <section id="work" tabIndex={-1} className="section section--ink">
       <div className="shell">
         <div className="section-heading section-heading--work">
           <p className="eyebrow">02 / Staff engineering in practice</p>
           <h2>Direction, leverage, outcomes.</h2>
-          <p className="section-heading__intro">Setting technical direction, building operating models, and helping teams deliver lasting results.</p>
+          <p className="section-heading__intro">Setting technical direction, building operating models, and helping teams deliver lasting results.<br />
+            <a className="text-link" href={projectsUrl}>Explore Codex projects <span aria-hidden="true">→</span></a>
+          </p>
         </div>
 
         <div className="case-grid">

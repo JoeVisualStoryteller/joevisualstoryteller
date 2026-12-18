@@ -2,12 +2,13 @@
 
 ## Purpose
 
-This repository contains Joseph Henry Dunn II’s single-page portfolio, focused on staff engineering, operations, infrastructure, security, and applied AI. The app uses React 19, TypeScript, Vite, and plain CSS, and is published with GitHub Pages.
+This repository contains Joseph Henry Dunn II’s portfolio and Codex project gallery, focused on staff engineering, operations, infrastructure, security, and applied AI. The app uses React 19, TypeScript, Vite, and plain CSS, and is published with GitHub Pages.
 
 ## Project map
 
 | Path | Responsibility |
 | --- | --- |
+| `projects/index.html` | Second static entry. Its root data attribute selects `ProjectGallery.tsx` with project links and approved captures from `src/data/projects.ts`. |
 | `src/App.tsx` | Composes the skip link, navigation, hero, about, selected work, capabilities, contact, and footer. |
 | `src/components/` | Page sections and interactive UI. `Experience.tsx` renders selected work and career history; `Skills.tsx` renders capabilities. |
 | `src/data/content.ts` | Shared portfolio copy, metrics, case studies, capabilities, career history, and navigation. Some section copy and contact links remain in components. |

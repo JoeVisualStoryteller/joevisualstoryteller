@@ -2,6 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  build: {
+    rolldownOptions: { input: ['index.html', 'projects/index.html'] },
+  },
   plugins: [react()],
   base: '/joevisualstoryteller/',
 })

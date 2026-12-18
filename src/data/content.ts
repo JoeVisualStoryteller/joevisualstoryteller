@@ -179,6 +179,10 @@ export const careerData: CareerEntry[] = [
   },
 ]
 
+export const projectsUrl = `${import.meta.env.BASE_URL}projects/`
+
+export const projectsLink = { href: projectsUrl, label: 'Projects' }
+
 export interface NavSection {
   id: string
   label: string

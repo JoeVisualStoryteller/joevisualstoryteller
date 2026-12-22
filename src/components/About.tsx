@@ -1,4 +1,4 @@
-import { aboutContent, impactMetrics } from '../data/content'
+import { aboutContent, careerData } from '../data/content'
 
 export default function About() {
   return (
@@ -23,14 +23,22 @@ export default function About() {
           </div>
         </div>
 
-        <div className="impact-grid">
-          {impactMetrics.slice(4).map((metric) => (
-            <div className="impact-card" key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-              <p>{metric.detail}</p>
-            </div>
-          ))}
+        <div className="career-block">
+          <div className="career-block__heading">
+            <p className="eyebrow">Career path</p>
+            <p>From mission-critical systems to company-wide operations and applied AI.</p>
+          </div>
+          <div className="career-list">
+            {careerData.map((entry) => (
+              <div className="career-item" key={`${entry.company}-${entry.role}`}>
+                <span className="career-item__period">{entry.period}</span>
+                <div>
+                  <h3>{entry.role}</h3>
+                  <p>{entry.company} <span>·</span> {entry.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

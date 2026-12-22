@@ -38,7 +38,12 @@ export default function Nav({ isGallery }: { isGallery: boolean }) {
   })
 
   return (
-    <header className={`site-nav ${scrolled ? 'site-nav--scrolled' : ''}`}>
+    <header
+      className={`site-nav ${scrolled ? 'site-nav--scrolled' : ''}`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+      }}
+    >
       <div className="site-nav__inner">
         <a href={`${portfolio}#home`} className="brand" aria-label="Joseph H. Dunn II, home">
           <span className="brand__mark">JHD</span>

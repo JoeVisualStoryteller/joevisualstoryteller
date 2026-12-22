@@ -10,7 +10,7 @@
   --ds-color-ink: #15091E;
   --ds-color-raised: #402039;
   --ds-color-muted: #F1DBDF;
-  --ds-color-faint: #DABFCF;
+  --ds-color-faint: #EBD3DC;
   --ds-color-line: #FFF3E833;
   --ds-color-frame: #FF7C8770;
   --ds-color-trace: #65E2D88C;
@@ -46,8 +46,8 @@
   --ds-font-display: var(--ds-font-body);
   --ds-font-data: var(--ds-font-body);
   --ds-weight-bold: 700;
-  --ds-text-meta: 0.75rem;
-  --ds-text-small: 0.9375rem;
+  --ds-text-meta: 0.875rem;
+  --ds-text-small: 1rem;
   --ds-text-body: 1rem;
   --ds-text-title: clamp(2.5rem, 5.7vw, 5rem);
   --ds-text-title-mobile: clamp(2.5rem, 10.5vw, 4.5rem);
@@ -89,4 +89,10 @@
 
   /* Motion */
   --ds-transition: 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-transition: 0s;
+  }
 }

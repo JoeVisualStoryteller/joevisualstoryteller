@@ -1,6 +1,6 @@
 # Neon Tides design system
 
-The portfolio adapts the [Neon Tides slide deck](https://chatgpt.com/space/page_1e2ea66ba4588191a255a589d3d32955) and its [cover reference](https://chatgpt.com/space/page_6b1d0f28486c8191aeaefb1d60a44c88). Angled plum borders separate the introduction from a golden skyline. The map keeps the diamond core and live operational figures. The skyline uses original SVG paths and CSS gradients. It needs no external images or fonts.
+The portfolio adapts the [Neon Tides slide deck](https://chatgpt.com/space/page_1e2ea66ba4588191a255a589d3d32955) and its [cover reference](https://chatgpt.com/space/page_6b1d0f28486c8191aeaefb1d60a44c88). Angled plum borders separate the introduction from a golden skyline. Four animated nodes surround the diamond core. They show fixed career metrics from `src/components/Hero.tsx`. The skyline uses original SVG paths and CSS gradients. It needs no external images or fonts.
 
 ## Visual hierarchy
 
@@ -12,10 +12,11 @@ The portfolio adapts the [Neon Tides slide deck](https://chatgpt.com/space/page_
 ## Component rules
 
 - **Navigation** uses a fixed plum bar with one filled action. At 1000px and below, show the menu toggle. Escape closes the menu and restores focus.
-- **Hero** leads with the name and role. Keep the angled bands outside the text column. Stack the copy above the map at 700px and below and replace the bands with a soft glow.
+- **Hero** leads with the name and role. Keep the angled bands outside the text column. Stack the copy above the map at 860px and below and replace the bands with a soft glow.
 - **System map** layers a striped sun, skyline, water and connections behind the diamond. Keep decoration hidden from assistive technology. Update the accessible description if the figures change.
-- **Motion** stops when the map leaves the viewport or the page becomes hidden. At 1080px and below or with reduced motion, park nodes in the corners. Preserve observer and listener cleanup.
-- **Cards** share a plum gradient, coral edge and subtle turquoise shadow. Keep the case study metric next to its label when space permits. Let the label wrap underneath on small screens.
+- **Map control** sits beside the title, outside the image role. Use Tab to focus it and Enter or Space to pause or resume. A manual pause lasts until the user resumes or reloads the page, including across tab switches and layout changes.
+- **Motion** stops when the map leaves the viewport or the page becomes hidden. Show “Motion off” and disable the control while the layout is compact or reduced motion is enabled. At 1080px and below or with reduced motion, park nodes in the corners. Reduced motion also sets `--ds-transition` to `0s` and disables smooth scrolling. Preserve observer and listener cleanup.
+- **Cards** share a plum gradient, coral edge and subtle turquoise shadow. Place Selected work immediately after the hero. Give each case a stable fragment link and separate the problem, decisions, and result. Keep reported outcomes with their case. Use three capability columns above 860px, two from 520px through 860px, and one below 520px.
 - **Eyebrows** pair a slanted gradient bar with a short uppercase label. **Tags** use compact outlined rectangles for taxonomy.
 - **Buttons** use plum type on coral to gold, with a turquoise offset shadow. On hover the fill turns turquoise. Keep a distinct keyboard outline and the skip link.
 
@@ -47,7 +48,7 @@ Edit `src/design-system/tokens.css` and this table together. Consume the tokens 
 | `--ds-color-ink` | `#15091E` |
 | `--ds-color-raised` | `#402039` |
 | `--ds-color-muted` | `#F1DBDF` |
-| `--ds-color-faint` | `#DABFCF` |
+| `--ds-color-faint` | `#EBD3DC` |
 | `--ds-color-line` | `#FFF3E833` |
 | `--ds-color-frame` | `#FF7C8770` |
 | `--ds-color-trace` | `#65E2D88C` |
@@ -92,8 +93,8 @@ Edit `src/design-system/tokens.css` and this table together. Consume the tokens 
 | `--ds-font-display` | `var(--ds-font-body)` |
 | `--ds-font-data` | `var(--ds-font-body)` |
 | `--ds-weight-bold` | `700` |
-| `--ds-text-meta` | `0.75rem` |
-| `--ds-text-small` | `0.9375rem` |
+| `--ds-text-meta` | `0.875rem` |
+| `--ds-text-small` | `1rem` |
 | `--ds-text-body` | `1rem` |
 | `--ds-text-title` | `clamp(2.5rem, 5.7vw, 5rem)` |
 | `--ds-text-title-mobile` | `clamp(2.5rem, 10.5vw, 4.5rem)` |

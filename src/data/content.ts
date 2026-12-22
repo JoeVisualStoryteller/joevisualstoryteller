@@ -2,101 +2,64 @@ export const heroContent = {
   eyebrow: 'Systems / Operations / Applied AI',
   name: 'Joseph Henry Dunn II',
   title: 'Staff Engineer',
-  principle: 'Force enabler for engineering teams.',
   summary:
-    'Amplify success through cross-team collaboration and high-agency ICs who can carry hard problems end to end. Systems engineering, infrastructure architecture, security, automation, and applied AI for environments where reliability is part of the product.',
+    'I design infrastructure, coordinate incident response, and build automation that helps engineers run production systems.',
   location: 'Southern California · Remote',
-  currentRole: 'Staff engineer focused on resilient operations and production infrastructure',
+  experience: '18+ years in engineering',
 }
-
-export interface ImpactMetric {
-  value: string
-  label: string
-  detail: string
-}
-
-export const impactMetrics: ImpactMetric[] = [
-  { value: '100K+', label: 'Lifetime customers', detail: 'Platforms supporting real customer operations' },
-  { value: '18+', label: 'Years engineering', detail: 'Commercial and Department of Defense environments' },
-  { value: '8×', label: 'Productivity gain', detail: 'Reported result from applied AI adoption' },
-  { value: '0', label: 'Data loss', detail: 'Cyberattack containment and recovery outcome' },
-  { value: '700+', label: 'Physical hosts', detail: 'Large-scale production fleet experience' },
-  { value: '1,000+', label: 'Virtual machines', detail: 'Multi-tenant infrastructure at scale' },
-]
 
 export const aboutContent = {
-  eyebrow: '01 / Operating signal',
-  title: 'Amplify team and department success.',
+  eyebrow: '02 / About',
+  title: 'How I work with teams',
   body: [
-    'Joseph is a Staff Engineer in Operations and a systems engineer by trade. He sets architecture, security, reliability, automation, and production-change standards across company-wide infrastructure.',
-    'His work moves between the physical fleet, virtual platforms, cloud services, security controls, delivery pipelines, and the teams responsible for keeping the system useful. The goal is not dependence on one expert; it is a clear operating model and individual contributors who can own hard problems end to end.',
+    'I set standards for architecture, reliability, security, and production changes across the company. My work spans physical servers, virtual platforms, cloud services, and delivery pipelines.',
+    'I want engineers to be able to carry a problem from diagnosis through recovery. That starts with knowing who owns each system and which decisions the team can make independently.',
   ],
   scopeLabel: 'Current scope',
   scope: ['Production infrastructure', 'AI engineering leadership', 'Security and recovery', 'Operating-model design'],
 }
 
 export interface CaseStudy {
-  number: string
+  id: string
   title: string
-  summary: string
-  metric: string
-  metricLabel: string
+  problem: string
+  decisions: string
+  result: string
   tags: string[]
-  points: string[]
 }
 
 export const caseStudies: CaseStudy[] = [
   {
-    number: '01',
-    title: 'Set the platform direction.',
-    summary:
-      'A governed platform for repeatable provisioning and verifiable production changes.',
-    metric: '700+ / 1,000+',
-    metricLabel: 'physical hosts / virtual machines',
+    id: 'incident-recovery',
+    title: 'Containing a cyberattack',
+    problem: 'I detected a developing threat. The immediate challenge was to stop it from spreading while preserving data through recovery.',
+    decisions: 'I coordinated the response with technical teams and executives, removed the attacker’s persistent access, and delivered evidence. I used NIST SP 800-53 Rev. 5 to strengthen controls against recurrence.',
+    result: 'We contained the threat before it spread and completed recovery with zero data loss in this incident.',
+    tags: ['Incident response', 'Evidence handling', 'Recovery'],
+  },
+  {
+    id: 'ai-adoption',
+    title: 'AI for infrastructure teams',
+    problem: 'Engineers needed to use internal documents in their daily work while retaining control over AI-assisted decisions.',
+    decisions: 'In my systems engineering role (Jan 2024–Oct 2025), I led a CTO-backed AI initiative across five departments. I connected language models to internal documents and tools, with human review, fallback options, audit trails, and cost controls.',
+    result: 'AI-assisted automation development, documentation, and troubleshooting contributed to a reported 8× productivity gain. Answer accuracy improved by more than 40%, and manual work fell by 60%.',
+    tags: ['FastAPI', 'TypeScript', 'MCP', 'RAG', 'Human review'],
+  },
+  {
+    id: 'fleet-provisioning',
+    title: 'Repeatable fleet provisioning',
+    problem: 'Production changes across a multi-tenant fleet needed consistent approvals and a way to verify each change.',
+    decisions: 'I designed approval gates for provisioning, standardized inventory and placement, and modernized the delivery pipeline. I set standards for configuration, capacity, backups, retention, and ownership.',
+    result: 'Engineers gained a repeatable way to provision systems and verify changes across physical hosts and virtual machines.',
     tags: ['Fleet automation', 'Virtualization', 'CI/CD', 'Image pipelines'],
-    points: [
-      'Architected approval-gated provisioning, inventory, placement, and configuration.',
-      'Established capacity, backup, retention, and ownership standards; modernized CI/CD.',
-    ],
   },
   {
-    number: '02',
-    title: 'See the threat. Neutralize it fast.',
-    summary:
-      'Detected and contained a developing cyber threat before it expanded.',
-    metric: '0',
-    metricLabel: 'data loss during recovery',
-    tags: ['Incident response', 'NIST 800-53', 'Evidence handling', 'Recovery'],
-    points: [
-      'Removed persistence, reduced exposure, and coordinated technical and executive response.',
-      'Preserved data, delivered evidence, and strengthened controls using NIST SP 800-53 Rev. 5.',
-    ],
-  },
-  {
-    number: '03',
-    title: 'Make applied AI an operating capability.',
-    summary:
-      'Connected language models to workflows and internal knowledge with human oversight.',
-    metric: '10,000+',
-    metricLabel: 'documents in governed RAG platform',
-    tags: ['FastAPI', 'TypeScript', 'MCP', 'RAG', 'Human-in-the-loop'],
-    points: [
-      'Established patterns for tool calling, fallbacks, audit trails, local execution, and cost control.',
-      'Improved answer accuracy by more than 40%, reduced manual work by 60%, and contributed to an 8× productivity gain.',
-    ],
-  },
-  {
-    number: '04',
-    title: 'Build the operating model around the work.',
-    summary:
-      'Built clear ownership and standards so engineers could make decisions independently.',
-    metric: '4',
-    metricLabel: 'operational domains established',
-    tags: ['Org design', 'Hiring', 'Mentoring', '$1M budget', '24/7 support'],
-    points: [
-      'Filled four positions, established ownership across four domains, and mentored engineers across disciplines.',
-      'Developed a 70+ person IT organization in the U.S. Army; later led a $1M IT portfolio with 95%+ SLA compliance as a federal contractor.',
-    ],
+    id: 'operations-ownership',
+    title: 'Ownership across operations',
+    problem: 'Engineers needed clear responsibility for operational decisions and support across disciplines.',
+    decisions: 'I filled four positions, mentored engineers across disciplines, and set standards for independent decisions.',
+    result: 'The team established clear ownership across four operational domains.',
+    tags: ['Org design', 'Hiring', 'Mentoring', '24/7 support'],
   },
 ]
 
@@ -157,7 +120,7 @@ export const careerData: CareerEntry[] = [
     role: 'Systems Engineer, AI & Business Applications & Infrastructure',
     company: 'Private federal contracting company',
     period: 'Jan 2024 — Oct 2025',
-    detail: 'Directed a CTO-backed AI and business-applications transformation across five departments.',
+    detail: 'Led AI adoption and business application modernization.',
   },
   {
     role: 'Systems Administrator, Business Applications & Infrastructure',
@@ -169,7 +132,7 @@ export const careerData: CareerEntry[] = [
     role: 'Information Technology Manager',
     company: 'Private federal contracting company',
     period: 'Apr 2021 — Apr 2022',
-    detail: 'Directed a $1M IT portfolio, service desk, network, systems operations, and CMMC Level 2 readiness.',
+    detail: 'Directed a $1M IT portfolio covering the service desk, network, systems operations, and CMMC Level 2 readiness. SLA compliance reached 95%+.',
   },
   {
     role: 'Information Management Director / Senior Systems Administrator',
@@ -190,8 +153,8 @@ export interface NavSection {
 
 export const navSections: NavSection[] = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Selected work' },
+  { id: 'about', label: 'About' },
   { id: 'capabilities', label: 'Capabilities' },
   { id: 'contact', label: 'Contact' },
 ]

@@ -9,14 +9,12 @@ import Footer from './components/Footer'
 import ProjectGallery from './components/ProjectGallery'
 
 export default function App({ isGallery }: { isGallery: boolean }) {
-  // Resolve gallery and portfolio links after React mounts the page.
+  // A shared fragment can arrive before the dynamic React import mounts its target.
   useEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (!id) return
-    const target = document.getElementById(id)
+    const target = document.getElementById(window.location.hash.slice(1))
     if (!target) return
 
-    const frame = window.requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       target.focus({ preventScroll: true })
       target.scrollIntoView({ behavior: 'instant' })
     })
@@ -31,8 +29,8 @@ export default function App({ isGallery }: { isGallery: boolean }) {
         {isGallery ? <ProjectGallery /> : (
           <>
             <Hero />
-            <About />
             <Experience />
+            <About />
             <Skills />
             <Contact />
           </>

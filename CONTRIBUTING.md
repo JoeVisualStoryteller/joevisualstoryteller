@@ -9,13 +9,15 @@ This portfolio uses React, TypeScript, Vite, and plain CSS. Keep changes focused
 - `src/App.tsx` composes both pages; `src/components/` contains its sections and interactive UI.
 - `src/data/content.ts` holds shared content, metrics, case studies, capabilities, career history, and navigation. Some copy and links live in components.
 - `src/design-system/tokens.css` defines runtime design tokens; `src/index.css` contains styles, responsive rules, and motion preferences. See `DESIGN_SYSTEM.md` for design principles.
-- `src/assets/` contains assets imported by the app. `public/` contains files served as static assets. `assets/` contains repository assets such as the README cover.
+- The hero draws its skyline in `src/components/Hero.tsx` and its sunset in CSS. The older image in `src/assets/` is unused. `public/` contains files served as static assets. `assets/` contains repository assets such as the README cover.
 - `src/main.tsx` imports styles and mounts React. Preserve its dynamic React DOM import unless the change requires otherwise.
 - `vite.config.ts` configures the GitHub Pages base path. Preserve it unless the hosting path changes.
 
-## Design tokens
+## Neon Tides design tokens
 
-`src/design-system/tokens.css` is the single source of truth for colors, gradients, shadows, type, spacing, radii, and motion. Styles in `src/index.css` reference tokens with `var(--…)` only; no hex, `rgb()`, or `rgba()` values outside the token file. When you add or change a token, update the Tokens section of `DESIGN_SYSTEM.md` in the same change.
+`src/design-system/tokens.css` is the single source of truth for colors, gradients, shadows, type, spacing, radii, and motion. Use `var(--ds-…)` references in styles and components. Update the [token reference](DESIGN_SYSTEM.md#token-reference) whenever tokens change.
+
+The browser theme and standalone favicon load independently of the stylesheet. When changing deep plum, update the theme color in `index.html` and the background in `public/favicon.svg`. When changing warm white, update the favicon text.
 
 ## Development
 
@@ -31,7 +33,7 @@ npm run check
 npm run preview
 ```
 
-`npm run check` runs lint, build, and the high-severity dependency audit. Run it before a release. The project has no test script.
+`npm run check` runs lint, build, and the high-severity dependency audit. Run it with registry access before a release. An offline audit can miss new advisories. The project has no test script.
 
 ## Changes and verification
 
@@ -43,4 +45,9 @@ npm run preview
 
 ## Deployment
 
-Pushing to `main` deploys the site. The CI workflow (`.github/workflows/ci.yml`) audits, lints, and builds every push and pull request; on `main` it then publishes `dist/` to GitHub Pages, but only if those checks pass. Use a separate branch for work that should not go live yet. After pushing, confirm the Actions run succeeded and verify the published site. Do not hand-edit generated output or rewrite history.
+The [CI and deploy workflow](.github/workflows/ci.yml) runs on pull requests and pushes to `main`. It audits dependencies, lints the code, and builds the site.
+
+- Use a separate branch until the change is ready to publish.
+- A push to `main` publishes `dist/` to GitHub Pages after all checks pass. Leave the retired `gh-pages` branch untouched.
+- Confirm both jobs succeeded in [GitHub Actions](https://github.com/JoeVisualStoryteller/joevisualstoryteller/actions/workflows/ci.yml). Verify the change on the [published portfolio](https://joevisualstoryteller.github.io/joevisualstoryteller/).
+- Do not hand-edit generated output or rewrite history.

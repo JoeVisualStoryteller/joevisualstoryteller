@@ -9,6 +9,7 @@ This portfolio uses React, TypeScript, Vite, and plain CSS. Keep changes focused
 - `src/App.tsx` composes both pages; `src/components/` contains its sections and interactive UI.
 - `src/data/content.ts` holds shared content, metrics, case studies, capabilities, career history, and navigation. Some copy and links live in components.
 - `src/design-system/tokens.css` defines runtime design tokens; `src/index.css` contains styles, responsive rules, and motion preferences. See `DESIGN_SYSTEM.md` for design principles.
+- Navigation and page content share fluid gutters. Check spacing across 700–701px and 1080–1081px. Keep the gallery’s back link below the fixed navigation at every width.
 - The hero draws its skyline in `src/components/Hero.tsx` and its sunset in CSS. The older image in `src/assets/` is unused. `public/` contains files served as static assets. `assets/` contains repository assets such as the README cover.
 - `src/main.tsx` imports styles and mounts React. Preserve its dynamic React DOM import unless the change requires otherwise.
 - `vite.config.ts` configures the GitHub Pages base path. Preserve it unless the hosting path changes.

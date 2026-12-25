@@ -4,7 +4,7 @@ The available project files and conversations identify no external portfolio tem
 
 ## Application and build
 
-The [manifest](package.json) defines the direct packages and scripts. The [lockfile](package-lock.json) records resolved versions.
+The [manifest](../package.json) defines the direct packages and scripts. The [lockfile](../package-lock.json) records resolved versions.
 
 | Repository | Role |
 | --- | --- |
@@ -20,4 +20,4 @@ The [manifest](package.json) defines the direct packages and scripts. The [lockf
 
 ## GitHub Pages
 
-[The workflow](.github/workflows/ci.yml) uses [actions/checkout](https://github.com/actions/checkout) and [actions/setup-node](https://github.com/actions/setup-node) to prepare the build. It packages the site with [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) and publishes it with [actions/deploy-pages](https://github.com/actions/deploy-pages).
+[The workflow](../.github/workflows/ci.yml) uses [actions/checkout](https://github.com/actions/checkout) and [actions/setup-node](https://github.com/actions/setup-node) to prepare the build. It packages the site with [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) and publishes it with [actions/deploy-pages](https://github.com/actions/deploy-pages).

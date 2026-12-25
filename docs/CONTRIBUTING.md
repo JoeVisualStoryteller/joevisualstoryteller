@@ -4,13 +4,17 @@ This portfolio uses React, TypeScript, Vite, and plain CSS. Keep changes focused
 
 ## Project structure
 
+Paths start at the repository root. See the [project map](formulator%20codex.md), [external repositories](repositories.md), and [security policy](SECURITY.md).
+
+- `tsconfig.json` references the app and build configurations in `config/`. TypeScript stores build metadata in `node_modules/.tmp/`.
+
 - Vite builds `index.html` and `projects/index.html`. Check both under `/joevisualstoryteller/`, including a reload of `projects/#test-story` and the link back to `#work`.
 - Add only privacy-reviewed captures with verified provenance to `src/data/projects.ts`. Import the image and supply its dimensions, descriptive alt text, and a factual caption. Keep private source details out of public assets.
 - `src/App.tsx` composes both pages; `src/components/` contains its sections and interactive UI.
 - `src/data/content.ts` holds shared content, metrics, case studies, capabilities, career history, and navigation. Some copy and links live in components.
-- `src/design-system/tokens.css` defines runtime design tokens; `src/index.css` contains styles, responsive rules, and motion preferences. See `DESIGN_SYSTEM.md` for design principles.
+- `src/design-system/tokens.css` defines runtime design tokens; `src/index.css` contains styles, responsive rules, and motion preferences. See the [design guide](DESIGN_SYSTEM.md) for design principles.
 - Navigation and page content share fluid gutters. Check spacing across 700–701px and 1080–1081px. Keep the gallery’s back link below the fixed navigation at every width.
-- The hero draws its skyline in `src/components/Hero.tsx` and its sunset in CSS. The older image in `src/assets/` is unused. `public/` contains files served as static assets. `assets/` contains repository assets such as the README cover.
+- The hero draws its skyline in `src/components/Hero.tsx` and its sunset in CSS. The older image in `src/assets/` is unused. `public/` contains files served as static assets. `docs/assets/` contains repository assets such as the README cover.
 - `src/main.tsx` imports styles and mounts React. Preserve its dynamic React DOM import unless the change requires otherwise.
 - `vite.config.ts` configures the GitHub Pages base path. Preserve it unless the hosting path changes.
 
@@ -46,7 +50,7 @@ npm run preview
 
 ## Deployment
 
-The [CI and deploy workflow](.github/workflows/ci.yml) runs on pull requests and pushes to `main`. It audits dependencies, lints the code, and builds the site.
+The [CI and deploy workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to `main`. It audits dependencies, lints the code, and builds the site.
 
 - Use a separate branch until the change is ready to publish.
 - A push to `main` publishes `dist/` to GitHub Pages after all checks pass. Leave the retired `gh-pages` branch untouched.
